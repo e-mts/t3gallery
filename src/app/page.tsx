@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { db } from "~/server/db";
 
+export const dynamic = "force-dynamic";
+
 const mockUrls = [
   "https://95xlxif7ay.ufs.sh/f/URF19EHjlNuVeshPnVg0al7dh28SwkHyg59X3CxYPLq4uNm0",
   "https://95xlxif7ay.ufs.sh/f/URF19EHjlNuVCMmpmDd8CD4xYzGNnlhKMoQ7Ur3V1H2Zajmk",
