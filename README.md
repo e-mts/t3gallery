@@ -3,7 +3,8 @@
 ## TODO
 
 - [x] Make it deploy (vercel)
-- [ ] Scaffold basic UI with mock data
+- [x] Scaffold basic UI with mock data
+- [x] Tidy up build process
 - [ ] Set up database (vercel postgres)
 - [ ] Set up authentication (clerk)
 - [ ] Add image upload functionality
