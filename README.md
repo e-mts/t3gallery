@@ -5,7 +5,8 @@
 - [x] Make it deploy (vercel)
 - [x] Scaffold basic UI with mock data
 - [x] Tidy up build process
-- [ ] Set up database (vercel postgres)
+- [x] Set up database (vercel postgres)
+- [x] Attach database to UI
 - [ ] Set up authentication (clerk)
 - [ ] Add image upload functionality
 - [ ] Error management (Sentry)
