@@ -9,6 +9,7 @@
 - [x] Attach database to UI
 - [x] Set up authentication (clerk)
 - [ ] Add image upload functionality
+- [ ] "taint" (server only)
 - [ ] Error management (Sentry)
 - [ ] Routing/Image page (parallel route)
 - [ ] Delete button (server actions)
