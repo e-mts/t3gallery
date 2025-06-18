@@ -9,8 +9,8 @@
 - [x] Attach database to UI
 - [x] Set up authentication (clerk)
 - [x] Add image upload functionality
-- [ ] "taint" (server only)
-- [ ] Use Next/Image component
+- [x] "taint" (server only)
+- [x] Use Next/Image component
 - [ ] Error management (Sentry)
 - [ ] Routing/Image page (parallel route)
 - [ ] Delete button (server actions)

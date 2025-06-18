@@ -6,6 +6,13 @@ import "./src/env.js";
 
 /** @type {import("next").NextConfig} */
 const config = {
+    images: {
+        remotePatterns: [
+            {
+                hostname: "95xlxif7ay.ufs.sh"
+            }
+        ],
+    },
     typescript: {
         ignoreBuildErrors: true,
     },
