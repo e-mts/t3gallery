@@ -7,7 +7,7 @@
 - [x] Tidy up build process
 - [x] Set up database (vercel postgres)
 - [x] Attach database to UI
-- [ ] Set up authentication (clerk)
+- [x] Set up authentication (clerk)
 - [ ] Add image upload functionality
 - [ ] Error management (Sentry)
 - [ ] Routing/Image page (parallel route)
