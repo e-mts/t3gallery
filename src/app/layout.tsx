@@ -27,8 +27,10 @@ const geistMono = Geist_Mono({
 
 export default function RootLayout({
   children,
+  modal
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode,
+  modal: React.ReactNode,
 }>) {
   return (
     <ClerkProvider>
@@ -43,10 +45,10 @@ export default function RootLayout({
           routerConfig={extractRouterConfig(ourFileRouter)}
         />
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-          <header className="flex justify-end items-center p-4 gap-4 h-16">
-            <TopNav />
-          </header>
+          <TopNav />
           {children}
+          {modal}
+          <div id="modal-root" />
         </body>
       </html>
     </ClerkProvider>
