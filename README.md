@@ -12,7 +12,7 @@
 - [x] "taint" (server only)
 - [x] Use Next/Image component
 - [x] Error management (Sentry)
-- [ ] Routing/Image page (parallel route)
+- [x] Routing/Image page (parallel route)
 - [ ] Delete button (server actions)
 - [ ] Analytics (posthog)
 - [ ] Rate limiting (upstash)
