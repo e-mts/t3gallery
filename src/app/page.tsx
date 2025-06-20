@@ -9,7 +9,7 @@ async function Images () {
   const images = await getMyImages();
 
   return (
-    <div className="flex flex-wrap justify-center gap-4">
+    <div className="flex flex-wrap justify-center gap-4 p-4">
       {images.map((image) => (
         <div key={image.id} className="flex w-48 h-48 flex-col">
           <Link href={`/img/${image.id}`}>
@@ -30,12 +30,12 @@ async function Images () {
 export default async function HomePage() {
 
   return (
-    <main className="pt-12">
+    <main className="">
       <SignedOut>
         <div className="flex flex-col h-full w-full text-2xl items-center justify-center gap-4 font-bold">Please sign in above to continue.</div>
       </SignedOut>
       <SignedIn>
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap">
           <Images />
         </div>
       </SignedIn>
