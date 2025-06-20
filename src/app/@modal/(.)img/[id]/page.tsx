@@ -1,5 +1,6 @@
 import { getImage } from "~/server/queries";
 import { Modal } from "./modal"
+import FullPageImageView from "~/components/full-image-page";
 
 
 export default async function PhotoModal({
@@ -15,13 +16,9 @@ export default async function PhotoModal({
     throw new Error("Invalid image ID");
   }
 
-  const image = await getImage(idAsNumber);
-
   return (
     <Modal>
-      <div>
-        <img src={image.url} className="w-96"/>
-      </div>
+      <FullPageImageView id={idAsNumber} />
     </Modal>
   );
 }
