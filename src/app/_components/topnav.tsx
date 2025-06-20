@@ -1,17 +1,13 @@
-"use client";
-
 import {
   SignInButton,
   SignUpButton,
   SignedIn,
   SignedOut,
   UserButton,
-} from '@clerk/nextjs'
-import { useRouter } from 'next/navigation';
-import { UploadButton } from '~/utils/uploadthing'
+} from '@clerk/nextjs';
+import { SimpleUploadButton } from './simple-upload-button';
 
 export function TopNav() {
-  const router = useRouter();
 
   return (
     <nav className="flex w-full items-center justify-between border-b p-4 pt-12 text-xl font-semibold">
@@ -22,11 +18,7 @@ export function TopNav() {
           <SignUpButton />
         </SignedOut>
         <SignedIn>
-          <UploadButton 
-            endpoint="imageUploader"
-            onClientUploadComplete={() => {
-              router.refresh();
-            }} />
+          <SimpleUploadButton />
           <UserButton />
         </SignedIn>
       </div>
