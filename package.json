@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "next build",
+    "build": "next build --turbo",
     "check": "next lint && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
@@ -22,6 +22,7 @@
   "dependencies": {
     "@clerk/nextjs": "^6.22.0",
     "@neondatabase/serverless": "^1.0.1",
+    "@sentry/nextjs": "^9.30.0",
     "@t3-oss/env-nextjs": "^0.12.0",
     "@uploadthing/react": "^7.3.1",
     "dotenv": "^16.5.0",

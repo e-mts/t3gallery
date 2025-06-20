@@ -11,7 +11,7 @@
 - [x] Add image upload functionality
 - [x] "taint" (server only)
 - [x] Use Next/Image component
-- [ ] Error management (Sentry)
+- [x] Error management (Sentry)
 - [ ] Routing/Image page (parallel route)
 - [ ] Delete button (server actions)
 - [ ] Analytics (posthog)
