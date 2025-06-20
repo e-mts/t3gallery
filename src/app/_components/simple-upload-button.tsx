@@ -3,6 +3,7 @@
 import { useUploadThing } from "~/utils/uploadthing";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { usePostHog } from "posthog-js/react";
 
 // inferred input off useUploadThing
 type Input = Parameters<typeof useUploadThing>;
@@ -59,7 +60,7 @@ function LoadingSpinnerSVG() {
       xmlns="http://www.w3.org/2000/svg"
     >
       <g className="spinner_V8m1">
-        <circle cx="12" cy="12" r="9.5" fill="none" stroke-width="3"></circle>
+        <circle cx="12" cy="12" r="9.5" fill="none" strokeWidth="3"></circle>
       </g>
     </svg>
   );
@@ -68,10 +69,15 @@ function LoadingSpinnerSVG() {
 export function SimpleUploadButton() {
   const router = useRouter();
 
+  const posthog = usePostHog();
+
   const { inputProps } = useUploadThingInputProps("imageUploader", {
     onUploadBegin() {
+      posthog.capture("upload_begin", {
+        source: "simple_upload_button",
+      });
       toast(
-        <div className="flex gap-2 text-white items-center">
+        <div className="flex items-center gap-2 text-white">
           <LoadingSpinnerSVG />
           <span className="text-lg">Uploading...</span>
         </div>,

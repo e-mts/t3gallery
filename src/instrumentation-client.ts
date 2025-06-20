@@ -3,6 +3,7 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
+import posthog from "posthog-js";
 
 Sentry.init({
   dsn: "https://e3e6cb8baf8332c2171e342924f26308@o4509531161493504.ingest.us.sentry.io/4509531163131904",
@@ -26,3 +27,9 @@ Sentry.init({
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
+
+posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
+  api_host: "/relay-O8SM",
+  ui_host: 'https://us.posthog.com',
+  defaults: '2025-05-24'
+});

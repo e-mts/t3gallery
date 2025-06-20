@@ -13,6 +13,7 @@
 - [x] Use Next/Image component
 - [x] Error management (Sentry)
 - [x] Routing/Image page (parallel route)
+- [x] Update upload button
+- [x] Analytics (posthog)
 - [ ] Delete button (server actions)
-- [ ] Analytics (posthog)
 - [ ] Rate limiting (upstash)

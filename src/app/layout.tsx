@@ -2,14 +2,14 @@ import "~/styles/globals.css";
 import "@uploadthing/react/styles.css";
 
 import { type Metadata } from "next";
-import { Geist, Geist_Mono } from 'next/font/google'
-import { ClerkProvider } from '@clerk/nextjs'
+import { Geist, Geist_Mono } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
 import { TopNav } from "./_components/topnav";
 import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { extractRouterConfig } from "uploadthing/server";
 import { ourFileRouter } from "./api/uploadthing/core";
 import { Toaster } from "../components/ui/sonner";
-
+import { PostHogIdentifier } from "~/components/PostHogIdentifier";
 
 export const metadata: Metadata = {
   title: "emts - T3 Gallery Demo",
@@ -18,24 +18,25 @@ export const metadata: Metadata = {
 };
 
 const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
 
 const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
 export default function RootLayout({
   children,
-  modal
+  modal,
 }: Readonly<{
-  children: React.ReactNode,
-  modal: React.ReactNode,
+  children: React.ReactNode;
+  modal: React.ReactNode;
 }>) {
   return (
     <ClerkProvider>
+      <PostHogIdentifier />
       <html lang="en">
         <NextSSRPlugin
           /**
@@ -46,7 +47,9 @@ export default function RootLayout({
            */
           routerConfig={extractRouterConfig(ourFileRouter)}
         />
-        <body className={`${geistSans.variable} ${geistMono.variable} antialiased dark`}>
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} dark antialiased`}
+        >
           <div className="grid h-screen grid-rows-[auto,1fr]">
             <TopNav />
             <main className="overflow-y-scroll">{children}</main>
@@ -57,5 +60,5 @@ export default function RootLayout({
         </body>
       </html>
     </ClerkProvider>
-  )
+  );
 }
