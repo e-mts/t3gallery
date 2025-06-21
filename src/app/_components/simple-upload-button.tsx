@@ -87,6 +87,17 @@ export function SimpleUploadButton() {
         },
       );
     },
+    onUploadError(error) {
+      posthog.capture("upload_error", {
+        source: "simple_upload_button",
+        error: error.message,
+      });
+      toast.dismiss("upload-begin");
+      toast.error(
+        <span className="text-lg">Upload failed: {error.message}</span>,
+      );
+      console.error("Upload error:", error);
+    },
     onClientUploadComplete() {
       toast.dismiss("upload-begin");
       toast(<span className="text-lg">Upload complete</span>);

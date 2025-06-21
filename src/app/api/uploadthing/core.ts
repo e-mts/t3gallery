@@ -1,8 +1,9 @@
 import { createUploadthing, type FileRouter } from "uploadthing/next";
 import { UploadThingError } from "uploadthing/server";
-import { auth } from "@clerk/nextjs/server"
+import { auth } from "@clerk/nextjs/server";
 import { images } from "~/server/db/schema";
 import { db } from "~/server/db";
+import { ratelimit } from "~/server/ratelimit";
 
 const f = createUploadthing();
 
@@ -28,6 +29,12 @@ export const ourFileRouter = {
       // eslint-disable-next-line @typescript-eslint/only-throw-error
       if (!user.userId) throw new UploadThingError("Unauthorized");
 
+      const { success } = await ratelimit.limit(user.userId);
+
+      if (!success) {
+        throw new UploadThingError("Rate limit exceeded");
+      }
+
       // Whatever is returned here is accessible in onUploadComplete as `metadata`
       return { userId: user.userId };
     })
@@ -39,7 +46,7 @@ export const ourFileRouter = {
         name: file.name,
         url: file.ufsUrl,
         userId: metadata.userId,
-      })
+      });
 
       // !!! Whatever is returned here is sent to the clientside `onClientUploadComplete` callback
       return { uploadedBy: metadata.userId };
