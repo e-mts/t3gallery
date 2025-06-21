@@ -16,4 +16,4 @@
 - [x] Update upload button
 - [x] Analytics (posthog)
 - [x] Delete button (server actions)
-- [ ] Rate limiting (upstash)
+- [x] Rate limiting (upstash)
