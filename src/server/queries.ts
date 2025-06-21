@@ -5,7 +5,7 @@ import { and } from "drizzle-orm/sql/expressions/conditions";
 import { images } from "./db/schema";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import analyticsServerClient from "./analytics";
 
 export async function getMyImages() {
   const user = await auth();
@@ -53,6 +53,14 @@ export async function deleteImage(id: number) {
   await db
     .delete(images)
     .where(and(eq(images.id, id), eq(images.userId, user.userId)));
+
+  analyticsServerClient.capture({
+    distinctId: user.userId,
+    event: "delete_image",
+    properties: {
+      imageId: id,
+    },
+  });
 
   redirect("../../");
 }
