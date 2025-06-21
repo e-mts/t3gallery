@@ -1,5 +1,5 @@
 import { clerkClient } from "@clerk/nextjs/server";
-import { deleteImage, getImage } from "~/server/queries";
+import { deleteImage, getImage, extractFileKey } from "~/server/queries";
 import { Button } from "~/components/ui/button";
 
 export default async function PhotoModal(props: { id: number }) {
@@ -8,6 +8,8 @@ export default async function PhotoModal(props: { id: number }) {
   if (Number.isNaN(idAsNumber)) throw new Error("Invalid image ID");
 
   const image = await getImage(idAsNumber);
+
+  const fileKey = [extractFileKey(image.url)];
 
   const uploaderInfo = await (await clerkClient()).users.getUser(image.userId);
 
@@ -35,7 +37,7 @@ export default async function PhotoModal(props: { id: number }) {
           <form
             action={async () => {
               "use server";
-              await deleteImage(idAsNumber);
+              await deleteImage(idAsNumber, fileKey);
             }}
           >
             <Button
