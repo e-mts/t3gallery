@@ -6,6 +6,8 @@ import {
   UserButton,
 } from "@clerk/nextjs";
 import { SimpleUploadButton } from "./simple-upload-button";
+import { Button } from "~/components/ui/button";
+import { Slider } from "~/components/ui/slider";
 import Link from "next/link";
 
 export function TopNav() {
@@ -20,6 +22,15 @@ export function TopNav() {
           <SignUpButton />
         </SignedOut>
         <SignedIn>
+          <Slider
+            className="w-24 max-w-full sm:w-40 md:w-64"
+            defaultValue={[100]}
+            max={100}
+            step={1}
+          />
+          <Button asChild variant="ghost">
+            <Link href="/">Select</Link>
+          </Button>
           <SimpleUploadButton />
           <UserButton />
         </SignedIn>
