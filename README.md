@@ -17,3 +17,12 @@
 - [x] Analytics (posthog)
 - [x] Delete button (server actions)
 - [x] Rate limiting (upstash)
+
+Beyond the tutorial:
+
+- [x] Deploy to production
+- [x] Fixed topnav for consistent behavior in mobile/desktop
+- [x] Delete command erases from storage provider
+- [x] Handling images of different aspect ratios
+- [ ] Slider to change preview size/grid
+- [ ] Checkboxes to select images for bulk actions

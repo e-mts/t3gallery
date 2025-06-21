@@ -126,6 +126,12 @@ dialog {
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+.nav-bg {
+  background: var(--background);
+  /* Optional: add a backdrop blur for nice effect */
+  /* backdrop-filter: blur(8px); */
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
