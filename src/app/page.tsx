@@ -5,21 +5,28 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-async function Images () {
+async function Images() {
   const images = await getMyImages();
 
   return (
     <div className="flex flex-wrap justify-center gap-4 p-4">
       {images.map((image) => (
-        <div key={image.id} className="flex w-48 h-48 flex-col">
+        <div key={image.id} className="flex flex-col items-center">
           <Link href={`/img/${image.id}`}>
-            <Image
-              src={image.url}
-              className="w-auto h-48 object-contain"
-              width={192}
-              height={192}
-              alt={image.name} />
-            <div>{image.name}</div>
+            <div className="flex flex-col items-center">
+              <Image
+                src={image.url}
+                width={192}
+                height={108}
+                alt={image.name}
+                style={{
+                  width: "192px",
+                  height: "108px",
+                  objectFit: "contain",
+                }}
+              />
+              <div className="mt-2 text-center">{image.name}</div>
+            </div>
           </Link>
         </div>
       ))}
@@ -28,16 +35,15 @@ async function Images () {
 }
 
 export default async function HomePage() {
-
   return (
-    <main className="">
+    <main className="h-full">
       <SignedOut>
-        <div className="flex flex-col h-full w-full text-2xl items-center justify-center gap-4 font-bold">Please sign in above to continue.</div>
+        <div className="flex h-full w-full flex-col items-center justify-center gap-4 text-2xl font-bold">
+          Please sign in above to continue.
+        </div>
       </SignedOut>
       <SignedIn>
-        <div className="flex flex-wrap">
-          <Images />
-        </div>
+        <Images />
       </SignedIn>
     </main>
   );

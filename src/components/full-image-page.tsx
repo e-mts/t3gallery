@@ -13,8 +13,12 @@ export default async function PhotoModal(props: { id: number }) {
 
   return (
     <div className="flex h-full w-screen min-w-0 items-center justify-center text-white">
-      <div className="flex-shrink flex-grow">
-        <img src={image.url} className="object-contain" alt={image.name} />
+      <div className="flex h-full flex-shrink flex-grow items-center justify-center">
+        <img
+          src={image.url}
+          className="max-h-full max-w-full object-contain"
+          alt={image.name}
+        />
       </div>
 
       <div className="flex h-full w-56 flex-shrink-0 flex-col border-l">
@@ -34,7 +38,11 @@ export default async function PhotoModal(props: { id: number }) {
               await deleteImage(idAsNumber);
             }}
           >
-            <Button type="submit" variant="destructive">
+            <Button
+              type="submit"
+              variant="destructive"
+              className="cursor-pointer"
+            >
               Delete
             </Button>
           </form>

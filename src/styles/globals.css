@@ -133,6 +133,9 @@ dialog {
   body {
     @apply bg-background text-foreground;
   }
+  button {
+    @apply cursor-pointer;
+  }
 }
 
 .spinner_V8m1 {

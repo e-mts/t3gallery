@@ -50,9 +50,9 @@ export default function RootLayout({
         <body
           className={`${geistSans.variable} ${geistMono.variable} dark antialiased`}
         >
-          <div className="grid h-screen grid-rows-[auto,1fr]">
+          <div className="flex h-screen flex-col">
             <TopNav />
-            <main className="overflow-y-scroll">{children}</main>
+            <main className="flex-1 overflow-y-auto">{children}</main>
           </div>
           {modal}
           <div id="modal-root" />

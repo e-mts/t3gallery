@@ -31,7 +31,7 @@ export const ourFileRouter = {
 
       const fullUserData = (await clerkClient()).users.getUser(user.userId);
 
-      if ((await fullUserData)?.publicMetadata?.["can-upload"] !== true) {
+      if ((await fullUserData)?.privateMetadata?.["upload-banned"] === true) {
         throw new UploadThingError("User is not allowed to upload");
       }
 
