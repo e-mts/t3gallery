@@ -15,5 +15,5 @@
 - [x] Routing/Image page (parallel route)
 - [x] Update upload button
 - [x] Analytics (posthog)
-- [ ] Delete button (server actions)
+- [x] Delete button (server actions)
 - [ ] Rate limiting (upstash)
