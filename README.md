@@ -24,5 +24,7 @@ Beyond the tutorial:
 - [x] Fixed topnav for consistent behavior in mobile/desktop
 - [x] Delete command erases from storage provider
 - [x] Handling images of different aspect ratios
+- [x] Homepage link on topnav
+- [x] Better handling of image not found errors
 - [ ] Slider to change preview size/grid
 - [ ] Checkboxes to select images for bulk actions

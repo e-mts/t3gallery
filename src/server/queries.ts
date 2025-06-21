@@ -4,7 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { and } from "drizzle-orm/sql/expressions/conditions";
 import { images } from "./db/schema";
 import { eq } from "drizzle-orm";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { utapi } from "./uploadthing";
 import analyticsServerClient from "./analytics";
 
@@ -34,11 +34,11 @@ export async function getImage(id: number) {
   });
 
   if (!image) {
-    throw new Error("Image not found");
+    notFound();
   }
 
   if (image.userId !== user.userId) {
-    throw new Error("Unauthorized");
+    notFound();
   }
 
   return image;
